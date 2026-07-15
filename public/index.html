@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meraki Mock — Device Control</title>
+  <style>
+    :root {
+      --bg: #0b0c0e; --panel: #16181d; --border: #2a2e37; --text: #e6e9ef;
+      --muted: #9aa0ac; --online: #73BF69; --alerting: #FF9830; --offline: #F2495C; --dormant: #8E8E8E;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+           background: var(--bg); color: var(--text); }
+    header { padding: 20px 28px; border-bottom: 1px solid var(--border); display: flex;
+             align-items: center; gap: 16px; flex-wrap: wrap; }
+    header h1 { font-size: 18px; margin: 0; font-weight: 600; }
+    header .grow { flex: 1; }
+    a.btn, button { background: var(--panel); color: var(--text); border: 1px solid var(--border);
+             padding: 8px 14px; border-radius: 8px; font-size: 13px; cursor: pointer; text-decoration: none; }
+    a.btn:hover, button:hover { border-color: #3d4451; }
+    main { padding: 20px 28px; }
+    .kpis { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+           padding: 14px 18px; min-width: 120px; }
+    .kpi .n { font-size: 26px; font-weight: 700; }
+    .kpi .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .kpi.online .n { color: var(--online); } .kpi.alerting .n { color: var(--alerting); }
+    .kpi.offline .n { color: var(--offline); } .kpi.dormant .n { color: var(--dormant); }
+    table { width: 100%; border-collapse: collapse; background: var(--panel);
+            border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+    th { color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #1b1e24; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px;
+             font-weight: 600; color: #0b0c0e; }
+    .badge.online { background: var(--online); } .badge.alerting { background: var(--alerting); }
+    .badge.offline { background: var(--offline); } .badge.dormant { background: var(--dormant); }
+    select { background: #0f1115; color: var(--text); border: 1px solid var(--border);
+             border-radius: 7px; padding: 6px 8px; font-size: 13px; cursor: pointer; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); font-size: 12px; }
+    .net { color: var(--muted); }
+    .hint { color: var(--muted); font-size: 12px; margin-left: auto; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--panel);
+             border: 1px solid var(--border); border-left: 3px solid var(--online);
+             padding: 12px 16px; border-radius: 8px; font-size: 13px; opacity: 0;
+             transform: translateY(8px); transition: all .2s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛰️ Meraki Mock — Device Control</h1>
+    <span class="hint">Change a status → it flows into the Grafana dashboard on its next refresh</span>
+    <span class="grow"></span>
+    <a class="btn" href="http://localhost:3000/d/meraki-topology" target="_blank">Open Grafana ↗</a>
+    <button id="refresh">Refresh</button>
+  </header>
+  <main>
+    <div class="kpis" id="kpis"></div>
+    <table>
+      <thead>
+        <tr><th>Device</th><th>Model</th><th>Type</th><th>Network</th><th>LAN IP</th><th>Status</th><th>Set status</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ORG = "org-548291";
+    const STATUSES = ["online", "alerting", "offline", "dormant"];
+    const netName = {};
+
+    async function loadNetworks() {
+      const nets = await fetch(`/api/v1/organizations/${ORG}/networks`).then(r => r.json());
+      nets.forEach(n => (netName[n.id] = n.name));
+    }
+
+    function renderKpis(devices) {
+      const counts = { total: devices.length, online: 0, alerting: 0, offline: 0, dormant: 0 };
+      devices.forEach(d => (counts[d.status] = (counts[d.status] || 0) + 1));
+      const cells = [
+        ["total", "Total"], ["online", "Online"], ["alerting", "Alerting"],
+        ["offline", "Offline"], ["dormant", "Dormant"],
+      ];
+      document.getElementById("kpis").innerHTML = cells.map(
+        ([k, l]) => `<div class="kpi ${k}"><div class="n">${counts[k]}</div><div class="l">${l}</div></div>`
+      ).join("");
+    }
+
+    function renderRows(devices) {
+      document.getElementById("rows").innerHTML = devices.map(d => `
+        <tr>
+          <td>${d.name}</td>
+          <td class="mono">${d.model}</td>
+          <td>${d.productType}</td>
+          <td class="net">${netName[d.networkId] || d.networkId}</td>
+          <td class="mono">${d.lanIp || ""}</td>
+          <td><span class="badge ${d.status}" id="badge-${d.serial}">${d.status}</span></td>
+          <td>
+            <select data-serial="${d.serial}">
+              ${STATUSES.map(s => `<option value="${s}" ${s === d.status ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </td>
+        </tr>`).join("");
+
+      document.querySelectorAll("select[data-serial]").forEach(sel => {
+        sel.addEventListener("change", e => changeStatus(e.target.dataset.serial, e.target.value));
+      });
+    }
+
+    async function changeStatus(serial, status) {
+      const res = await fetch(`/control/devices/${serial}/status`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+      if (res.ok) {
+        const badge = document.getElementById(`badge-${serial}`);
+        badge.className = `badge ${status}`;
+        badge.textContent = status;
+        toast(`${serial} → ${status}`);
+        load(); // refresh KPIs
+      } else {
+        toast(`Failed to update ${serial}`);
+      }
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    async function load() {
+      const devices = await fetch(`/api/v1/organizations/${ORG}/devices`).then(r => r.json());
+      renderKpis(devices);
+      renderRows(devices);
+    }
+
+    document.getElementById("refresh").addEventListener("click", load);
+
+    (async () => { await loadNetworks(); await load(); })();
+  </script>
+</body>
+</html>

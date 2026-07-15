@@ -1,0 +1,187 @@
+{
+  "uid": "meraki-topology",
+  "title": "Meraki Topology (Mock)",
+  "tags": ["meraki", "topology", "demo"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Total Devices",
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+          "type": "json", "source": "url", "parser": "backend", "format": "table",
+          "url": "http://api:4000/grafana/status-counts", "url_options": { "method": "GET" },
+          "root_selector": "", "columns": [{ "selector": "total", "text": "Total", "type": "number" }] }
+      ],
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "value", "graphMode": "none", "justifyMode": "center", "textMode": "value_and_name" },
+      "fieldConfig": { "defaults": {
+        "color": { "mode": "fixed", "fixedColor": "#5794F2" },
+        "thresholds": { "mode": "absolute", "steps": [{ "color": "#5794F2", "value": null }] } }, "overrides": [] }
+    },
+    {
+      "id": 11,
+      "type": "stat",
+      "title": "Online",
+      "gridPos": { "h": 4, "w": 5, "x": 4, "y": 0 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+          "type": "json", "source": "url", "parser": "backend", "format": "table",
+          "url": "http://api:4000/grafana/status-counts", "url_options": { "method": "GET" },
+          "root_selector": "", "columns": [{ "selector": "online", "text": "Online", "type": "number" }] }
+      ],
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "value_and_name" },
+      "fieldConfig": { "defaults": {
+        "color": { "mode": "fixed", "fixedColor": "green" },
+        "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] } }, "overrides": [] }
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "Alerting",
+      "gridPos": { "h": 4, "w": 5, "x": 9, "y": 0 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+          "type": "json", "source": "url", "parser": "backend", "format": "table",
+          "url": "http://api:4000/grafana/status-counts", "url_options": { "method": "GET" },
+          "root_selector": "", "columns": [{ "selector": "alerting", "text": "Alerting", "type": "number" }] }
+      ],
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "value_and_name" },
+      "fieldConfig": { "defaults": {
+        "color": { "mode": "fixed", "fixedColor": "#FF9830" },
+        "thresholds": { "mode": "absolute", "steps": [{ "color": "#FF9830", "value": null }] } }, "overrides": [] }
+    },
+    {
+      "id": 13,
+      "type": "stat",
+      "title": "Offline",
+      "gridPos": { "h": 4, "w": 5, "x": 14, "y": 0 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+          "type": "json", "source": "url", "parser": "backend", "format": "table",
+          "url": "http://api:4000/grafana/status-counts", "url_options": { "method": "GET" },
+          "root_selector": "", "columns": [{ "selector": "offline", "text": "Offline", "type": "number" }] }
+      ],
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "value_and_name" },
+      "fieldConfig": { "defaults": {
+        "color": { "mode": "fixed", "fixedColor": "#F2495C" },
+        "thresholds": { "mode": "absolute", "steps": [{ "color": "#F2495C", "value": null }] } }, "overrides": [] }
+    },
+    {
+      "id": 14,
+      "type": "stat",
+      "title": "Dormant",
+      "gridPos": { "h": 4, "w": 5, "x": 19, "y": 0 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+          "type": "json", "source": "url", "parser": "backend", "format": "table",
+          "url": "http://api:4000/grafana/status-counts", "url_options": { "method": "GET" },
+          "root_selector": "", "columns": [{ "selector": "dormant", "text": "Dormant", "type": "number" }] }
+      ],
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "value_and_name" },
+      "fieldConfig": { "defaults": {
+        "color": { "mode": "fixed", "fixedColor": "#8E8E8E" },
+        "thresholds": { "mode": "absolute", "steps": [{ "color": "#8E8E8E", "value": null }] } }, "overrides": [] }
+    },
+    {
+      "id": 1,
+      "type": "nodeGraph",
+      "title": "Link-Layer Topology — colored by device status",
+      "gridPos": { "h": 17, "w": 24, "x": 0, "y": 4 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+      "options": {
+        "nodes": { "mainStatUnit": "", "secondaryStatUnit": "" },
+        "edges": { "mainStatUnit": "" }
+      },
+      "targets": [
+        {
+          "refId": "nodes",
+          "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://api:4000/grafana/nodes",
+          "url_options": { "method": "GET" },
+          "root_selector": "",
+          "columns": []
+        },
+        {
+          "refId": "edges",
+          "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://api:4000/grafana/edges",
+          "url_options": { "method": "GET" },
+          "root_selector": "",
+          "columns": []
+        }
+      ],
+      "fieldConfig": { "defaults": {}, "overrides": [] }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Devices & Status",
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 21 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://api:4000/api/v1/organizations/org-548291/devices/statuses",
+          "url_options": { "method": "GET" },
+          "root_selector": "",
+          "columns": [
+            { "selector": "name", "text": "Name", "type": "string" },
+            { "selector": "model", "text": "Model", "type": "string" },
+            { "selector": "productType", "text": "Type", "type": "string" },
+            { "selector": "status", "text": "Status", "type": "string" },
+            { "selector": "lanIp", "text": "LAN IP", "type": "string" },
+            { "selector": "networkId", "text": "Network", "type": "string" },
+            { "selector": "lastReportedAt", "text": "Last Seen", "type": "string" }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "custom": { "align": "left" } },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Status" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "color-background" } },
+              { "id": "mappings", "value": [
+                { "type": "value", "options": { "online":   { "color": "green",    "index": 0 } } },
+                { "type": "value", "options": { "alerting": { "color": "orange",   "index": 1 } } },
+                { "type": "value", "options": { "offline":  { "color": "red",      "index": 2 } } },
+                { "type": "value", "options": { "dormant":  { "color": "#8e8e8e",  "index": 3 } } }
+              ] }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

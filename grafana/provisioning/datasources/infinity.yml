@@ -1,0 +1,11 @@
+apiVersion: 1
+datasources:
+  - name: Meraki Mock
+    uid: meraki-infinity
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    isDefault: true
+    jsonData:
+      # The mock API is reachable as the "api" service on the compose network.
+      allowedHosts:
+        - http://api:4000
