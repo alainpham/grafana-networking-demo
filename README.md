@@ -11,7 +11,8 @@ as a **Grafana Node Graph** colored by device status.
 │  :4000             │   /api/v1/... (Meraki-shaped)     │  :3000               │
 └────────────────────┘                                   └──────────────────────┘
 ```
-
+![alt text](image.png)
+![alt text](image-1.png)
 ## Run it
 
 ```bash
