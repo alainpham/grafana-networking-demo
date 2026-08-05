@@ -1,187 +1,867 @@
 {
-  "uid": "meraki-topology",
-  "title": "Meraki Topology (Mock)",
-  "tags": ["meraki", "topology", "demo"],
-  "timezone": "browser",
-  "schemaVersion": 39,
-  "version": 1,
-  "editable": true,
-  "refresh": "30s",
-  "time": { "from": "now-6h", "to": "now" },
-  "panels": [
-    {
-      "id": 10,
-      "type": "stat",
-      "title": "Total Devices",
-      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-      "targets": [
-        { "refId": "A", "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-          "type": "json", "source": "url", "parser": "backend", "format": "table",
-          "url": "http://api:4000/grafana/status-counts", "url_options": { "method": "GET" },
-          "root_selector": "", "columns": [{ "selector": "total", "text": "Total", "type": "number" }] }
-      ],
-      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "colorMode": "value", "graphMode": "none", "justifyMode": "center", "textMode": "value_and_name" },
-      "fieldConfig": { "defaults": {
-        "color": { "mode": "fixed", "fixedColor": "#5794F2" },
-        "thresholds": { "mode": "absolute", "steps": [{ "color": "#5794F2", "value": null }] } }, "overrides": [] }
-    },
-    {
-      "id": 11,
-      "type": "stat",
-      "title": "Online",
-      "gridPos": { "h": 4, "w": 5, "x": 4, "y": 0 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-      "targets": [
-        { "refId": "A", "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-          "type": "json", "source": "url", "parser": "backend", "format": "table",
-          "url": "http://api:4000/grafana/status-counts", "url_options": { "method": "GET" },
-          "root_selector": "", "columns": [{ "selector": "online", "text": "Online", "type": "number" }] }
-      ],
-      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "value_and_name" },
-      "fieldConfig": { "defaults": {
-        "color": { "mode": "fixed", "fixedColor": "green" },
-        "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] } }, "overrides": [] }
-    },
-    {
-      "id": 12,
-      "type": "stat",
-      "title": "Alerting",
-      "gridPos": { "h": 4, "w": 5, "x": 9, "y": 0 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-      "targets": [
-        { "refId": "A", "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-          "type": "json", "source": "url", "parser": "backend", "format": "table",
-          "url": "http://api:4000/grafana/status-counts", "url_options": { "method": "GET" },
-          "root_selector": "", "columns": [{ "selector": "alerting", "text": "Alerting", "type": "number" }] }
-      ],
-      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "value_and_name" },
-      "fieldConfig": { "defaults": {
-        "color": { "mode": "fixed", "fixedColor": "#FF9830" },
-        "thresholds": { "mode": "absolute", "steps": [{ "color": "#FF9830", "value": null }] } }, "overrides": [] }
-    },
-    {
-      "id": 13,
-      "type": "stat",
-      "title": "Offline",
-      "gridPos": { "h": 4, "w": 5, "x": 14, "y": 0 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-      "targets": [
-        { "refId": "A", "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-          "type": "json", "source": "url", "parser": "backend", "format": "table",
-          "url": "http://api:4000/grafana/status-counts", "url_options": { "method": "GET" },
-          "root_selector": "", "columns": [{ "selector": "offline", "text": "Offline", "type": "number" }] }
-      ],
-      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "value_and_name" },
-      "fieldConfig": { "defaults": {
-        "color": { "mode": "fixed", "fixedColor": "#F2495C" },
-        "thresholds": { "mode": "absolute", "steps": [{ "color": "#F2495C", "value": null }] } }, "overrides": [] }
-    },
-    {
-      "id": 14,
-      "type": "stat",
-      "title": "Dormant",
-      "gridPos": { "h": 4, "w": 5, "x": 19, "y": 0 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-      "targets": [
-        { "refId": "A", "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-          "type": "json", "source": "url", "parser": "backend", "format": "table",
-          "url": "http://api:4000/grafana/status-counts", "url_options": { "method": "GET" },
-          "root_selector": "", "columns": [{ "selector": "dormant", "text": "Dormant", "type": "number" }] }
-      ],
-      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "value_and_name" },
-      "fieldConfig": { "defaults": {
-        "color": { "mode": "fixed", "fixedColor": "#8E8E8E" },
-        "thresholds": { "mode": "absolute", "steps": [{ "color": "#8E8E8E", "value": null }] } }, "overrides": [] }
-    },
-    {
-      "id": 1,
-      "type": "nodeGraph",
-      "title": "Link-Layer Topology — colored by device status",
-      "gridPos": { "h": 17, "w": 24, "x": 0, "y": 4 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-      "options": {
-        "nodes": { "mainStatUnit": "", "secondaryStatUnit": "" },
-        "edges": { "mainStatUnit": "" }
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "meraki-topology",
+    "generation": 1,
+    "creationTimestamp": "2026-07-15T01:04:32Z",
+    "labels": {},
+    "annotations": {}
+  },
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "spec": {},
+            "labels": {
+              "grafana.app/export-label": "grafana-1"
+            }
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true,
+          "legacyOptions": {
+            "type": "dashboard"
+          }
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "editable": true,
+    "elements": {
+      "panel-1": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1,
+          "title": "Link-Layer Topology — colored by device status",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "spec": {
+                        "columns": [],
+                        "format": "table",
+                        "parser": "backend",
+                        "root_selector": "",
+                        "source": "url",
+                        "type": "json",
+                        "url": "http://meraki-mock-api:4000/grafana/nodes",
+                        "url_options": {
+                          "method": "GET"
+                        }
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "yesoreyeram-infinity-datasource-1",
+                        "grafana.app/export-datasource-name": "Meraki Mock (PDC)"
+                      }
+                    },
+                    "refId": "nodes",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "spec": {
+                        "columns": [],
+                        "format": "table",
+                        "parser": "backend",
+                        "root_selector": "",
+                        "source": "url",
+                        "type": "json",
+                        "url": "http://meraki-mock-api:4000/grafana/edges",
+                        "url_options": {
+                          "method": "GET"
+                        }
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "yesoreyeram-infinity-datasource-1",
+                        "grafana.app/export-datasource-name": "Meraki Mock (PDC)"
+                      }
+                    },
+                    "refId": "edges",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "nodeGraph",
+            "version": "",
+            "spec": {
+              "options": {
+                "edges": {
+                  "mainStatUnit": ""
+                },
+                "nodes": {
+                  "mainStatUnit": "",
+                  "secondaryStatUnit": ""
+                }
+              },
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              }
+            }
+          }
+        }
       },
-      "targets": [
-        {
-          "refId": "nodes",
-          "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-          "type": "json",
-          "source": "url",
-          "parser": "backend",
-          "format": "table",
-          "url": "http://api:4000/grafana/nodes",
-          "url_options": { "method": "GET" },
-          "root_selector": "",
-          "columns": []
-        },
-        {
-          "refId": "edges",
-          "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-          "type": "json",
-          "source": "url",
-          "parser": "backend",
-          "format": "table",
-          "url": "http://api:4000/grafana/edges",
-          "url_options": { "method": "GET" },
-          "root_selector": "",
-          "columns": []
+      "panel-10": {
+        "kind": "Panel",
+        "spec": {
+          "id": 10,
+          "title": "Total Devices",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "total",
+                            "text": "Total",
+                            "type": "number"
+                          }
+                        ],
+                        "format": "table",
+                        "parser": "backend",
+                        "root_selector": "",
+                        "source": "url",
+                        "type": "json",
+                        "url": "http://meraki-mock-api:4000/grafana/status-counts",
+                        "url_options": {
+                          "method": "GET"
+                        }
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "yesoreyeram-infinity-datasource-1",
+                        "grafana.app/export-datasource-name": "Meraki Mock (PDC)"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "textMode": "value_and_name"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#5794F2"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#5794F2"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
         }
-      ],
-      "fieldConfig": { "defaults": {}, "overrides": [] }
+      },
+      "panel-11": {
+        "kind": "Panel",
+        "spec": {
+          "id": 11,
+          "title": "Online",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "online",
+                            "text": "Online",
+                            "type": "number"
+                          }
+                        ],
+                        "format": "table",
+                        "parser": "backend",
+                        "root_selector": "",
+                        "source": "url",
+                        "type": "json",
+                        "url": "http://meraki-mock-api:4000/grafana/status-counts",
+                        "url_options": {
+                          "method": "GET"
+                        }
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "yesoreyeram-infinity-datasource-1",
+                        "grafana.app/export-datasource-name": "Meraki Mock (PDC)"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "",
+            "spec": {
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "textMode": "value_and_name"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "green"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "green"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-12": {
+        "kind": "Panel",
+        "spec": {
+          "id": 12,
+          "title": "Alerting",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "alerting",
+                            "text": "Alerting",
+                            "type": "number"
+                          }
+                        ],
+                        "format": "table",
+                        "parser": "backend",
+                        "root_selector": "",
+                        "source": "url",
+                        "type": "json",
+                        "url": "http://meraki-mock-api:4000/grafana/status-counts",
+                        "url_options": {
+                          "method": "GET"
+                        }
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "yesoreyeram-infinity-datasource-1",
+                        "grafana.app/export-datasource-name": "Meraki Mock (PDC)"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "",
+            "spec": {
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "textMode": "value_and_name"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#FF9830"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#FF9830"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-13": {
+        "kind": "Panel",
+        "spec": {
+          "id": 13,
+          "title": "Offline",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "offline",
+                            "text": "Offline",
+                            "type": "number"
+                          }
+                        ],
+                        "format": "table",
+                        "parser": "backend",
+                        "root_selector": "",
+                        "source": "url",
+                        "type": "json",
+                        "url": "http://meraki-mock-api:4000/grafana/status-counts",
+                        "url_options": {
+                          "method": "GET"
+                        }
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "yesoreyeram-infinity-datasource-1",
+                        "grafana.app/export-datasource-name": "Meraki Mock (PDC)"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "",
+            "spec": {
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "textMode": "value_and_name"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#F2495C"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#F2495C"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-14": {
+        "kind": "Panel",
+        "spec": {
+          "id": 14,
+          "title": "Dormant",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "dormant",
+                            "text": "Dormant",
+                            "type": "number"
+                          }
+                        ],
+                        "format": "table",
+                        "parser": "backend",
+                        "root_selector": "",
+                        "source": "url",
+                        "type": "json",
+                        "url": "http://meraki-mock-api:4000/grafana/status-counts",
+                        "url_options": {
+                          "method": "GET"
+                        }
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "yesoreyeram-infinity-datasource-1",
+                        "grafana.app/export-datasource-name": "Meraki Mock (PDC)"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "",
+            "spec": {
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "textMode": "value_and_name"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#8E8E8E"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#8E8E8E"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "Devices & Status",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "name",
+                            "text": "Name",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "model",
+                            "text": "Model",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "productType",
+                            "text": "Type",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "status",
+                            "text": "Status",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "lanIp",
+                            "text": "LAN IP",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "networkId",
+                            "text": "Network",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "lastReportedAt",
+                            "text": "Last Seen",
+                            "type": "string"
+                          }
+                        ],
+                        "format": "table",
+                        "parser": "backend",
+                        "root_selector": "",
+                        "source": "url",
+                        "type": "json",
+                        "url": "http://meraki-mock-api:4000/api/v1/organizations/org-548291/devices/statuses",
+                        "url_options": {
+                          "method": "GET"
+                        }
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "yesoreyeram-infinity-datasource-1",
+                        "grafana.app/export-datasource-name": "Meraki Mock (PDC)"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "",
+            "spec": {
+              "options": {},
+              "fieldConfig": {
+                "defaults": {
+                  "custom": {
+                    "align": "left"
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Status"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "color-background"
+                        }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "online": {
+                                "color": "green",
+                                "index": 0
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "alerting": {
+                                "color": "orange",
+                                "index": 1
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "offline": {
+                                "color": "red",
+                                "index": 2
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "dormant": {
+                                "color": "#8e8e8e",
+                                "index": 3
+                              }
+                            },
+                            "type": "value"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
     },
-    {
-      "id": 2,
-      "type": "table",
-      "title": "Devices & Status",
-      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 21 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "meraki-infinity" },
-          "type": "json",
-          "source": "url",
-          "parser": "backend",
-          "format": "table",
-          "url": "http://api:4000/api/v1/organizations/org-548291/devices/statuses",
-          "url_options": { "method": "GET" },
-          "root_selector": "",
-          "columns": [
-            { "selector": "name", "text": "Name", "type": "string" },
-            { "selector": "model", "text": "Model", "type": "string" },
-            { "selector": "productType", "text": "Type", "type": "string" },
-            { "selector": "status", "text": "Status", "type": "string" },
-            { "selector": "lanIp", "text": "LAN IP", "type": "string" },
-            { "selector": "networkId", "text": "Network", "type": "string" },
-            { "selector": "lastReportedAt", "text": "Last Seen", "type": "string" }
-          ]
-        }
-      ],
-      "fieldConfig": {
-        "defaults": { "custom": { "align": "left" } },
-        "overrides": [
+    "layout": {
+      "kind": "GridLayout",
+      "spec": {
+        "items": [
           {
-            "matcher": { "id": "byName", "options": "Status" },
-            "properties": [
-              { "id": "custom.cellOptions", "value": { "type": "color-background" } },
-              { "id": "mappings", "value": [
-                { "type": "value", "options": { "online":   { "color": "green",    "index": 0 } } },
-                { "type": "value", "options": { "alerting": { "color": "orange",   "index": 1 } } },
-                { "type": "value", "options": { "offline":  { "color": "red",      "index": 2 } } },
-                { "type": "value", "options": { "dormant":  { "color": "#8e8e8e",  "index": 3 } } }
-              ] }
-            ]
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 0,
+              "width": 4,
+              "height": 4,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-10"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 4,
+              "y": 0,
+              "width": 5,
+              "height": 4,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-11"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 9,
+              "y": 0,
+              "width": 5,
+              "height": 4,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-12"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 14,
+              "y": 0,
+              "width": 5,
+              "height": 4,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-13"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 19,
+              "y": 0,
+              "width": 5,
+              "height": 4,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-14"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 4,
+              "width": 24,
+              "height": 17,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-1"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 21,
+              "width": 24,
+              "height": 9,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-2"
+              }
+            }
           }
         ]
       }
-    }
-  ]
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [
+      "meraki",
+      "topology",
+      "demo"
+    ],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "now-6h",
+      "to": "now",
+      "autoRefresh": "30s",
+      "autoRefreshIntervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "Meraki Topology (Mock)",
+    "variables": []
+  }
 }

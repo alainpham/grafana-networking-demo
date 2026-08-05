@@ -3,7 +3,7 @@
   "kind": "Dashboard",
   "metadata": {
     "name": "alvtlz8",
-    "generation": 2,
+    "generation": 3,
     "creationTimestamp": "2026-07-15T01:54:59Z",
     "labels": {},
     "annotations": {}
@@ -329,7 +329,10 @@
                       "version": "v0",
                       "spec": {
                         "app": "grafana-assistant-app",
+                        "columns": [],
+                        "filters": [],
                         "format": "table",
+                        "global_query_id": "",
                         "parser": "jq-backend",
                         "range": false,
                         "root_selector": "group_by(.networkId) | map({site: .[0].networkId, lat: ([.[] | select(.productType == \"appliance\")] | .[0].lat), lng: ([.[] | select(.productType == \"appliance\")] | .[0].lng), total: length, online: ([.[] | select(.status == \"online\")] | length), offline: ([.[] | select(.status == \"offline\")] | length), alerting: ([.[] | select(.status == \"alerting\")] | length), dormant: ([.[] | select(.status == \"dormant\")] | length)}) | .[]",
