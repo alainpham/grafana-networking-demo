@@ -1,0 +1,92 @@
+# Meraki mock API + Grafana PDC agent on Kubernetes (no Ingress).
+#
+# The Cloud datasource "Meraki Mock (PDC)" (uid meraki-infinity) reaches the API THROUGH the
+# pdc-agent at http://meraki-mock-api:4000. The agent resolves that short name with the cluster
+# DNS of its own namespace, so the API Service must be called "meraki-mock-api" and live in the
+# same namespace as the agent.
+#
+# The agent's token is NOT in this file: k8s/deploy.sh creates the Secret "pdc-agent" from
+# PDC_TOKEN in .env (git-ignored). Apply with:  ./k8s/deploy.sh
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: meraki
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meraki-mock-api
+  namespace: meraki
+  labels: { app: meraki-mock-api }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: meraki-mock-api }
+  template:
+    metadata:
+      labels: { app: meraki-mock-api }
+    spec:
+      containers:
+        - name: api
+          image: docker.io/alainpham/meraki-mock-api:1.0.0
+          ports:
+            - { name: http, containerPort: 4000 }
+          readinessProbe:
+            httpGet: { path: /grafana/status-counts, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /grafana/status-counts, port: http }
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 20m, memory: 64Mi }
+            limits: { memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meraki-mock-api
+  namespace: meraki
+spec:
+  selector: { app: meraki-mock-api }
+  ports:
+    - { name: http, port: 4000, targetPort: http }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pdc-agent
+  namespace: meraki
+  labels: { app: pdc-agent }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: pdc-agent }
+  template:
+    metadata:
+      labels: { app: pdc-agent }
+    spec:
+      containers:
+        - name: pdc-agent
+          image: grafana/pdc-agent:0.0.69
+          args:
+            - -cluster
+            - $(CLUSTER)
+            - -token
+            - $(TOKEN)
+            - -gcloud-hosted-grafana-id
+            - $(HOSTED_GRAFANA_ID)
+          env:
+            - name: CLUSTER
+              valueFrom: { secretKeyRef: { name: pdc-agent, key: cluster } }
+            - name: HOSTED_GRAFANA_ID
+              valueFrom: { secretKeyRef: { name: pdc-agent, key: hosted-grafana-id } }
+            - name: TOKEN
+              valueFrom: { secretKeyRef: { name: pdc-agent, key: token } }
+          securityContext:
+            allowPrivilegeEscalation: false
+            privileged: false
+            runAsNonRoot: true
+            capabilities: { drop: [ALL] }
+          resources:
+            requests: { cpu: 20m, memory: 64Mi }
+            limits: { memory: 256Mi }
